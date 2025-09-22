@@ -1,0 +1,1958 @@
+/* =========================
+   1. RESET & VARIABLES
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --meetic-blue: #14356c;
+  --meetic-light-blue: #1e457f;
+  --meetic-green: #38b131;
+  --meetic-pink: #ec1a67;
+  --text-dark: #333;
+  --text-light: #666;
+  --border-light: #e0e0e0;
+}
+
+body {
+  background: #fff;
+  color: var(--text-dark);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================
+   2. HEADER
+   ========================= */
+.site-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.site-header .container {
+  width: 90%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo img { height: 35px; }
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+.main-nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 14px;
+  transition: color .2s;
+}
+.main-nav a:hover { color: var(--meetic-pink); }
+.auth .btn-login {
+  background: #fff;
+  border: 1px solid var(--meetic-pink);
+  color: var(--meetic-pink);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all .2s;
+}
+.auth .btn-login:hover { background: var(--meetic-pink); color: #fff; }
+
+/* =========================
+   3. HERO
+   ========================= */
+.hero {
+  background: url('../img/couple1.png') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay {
+  background: rgba(0,0,0,0.3);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.form-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 350px;
+  max-width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.form-logo { width: 120px; margin-bottom: 20px; }
+.form-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+.form-box label {
+  font-size: 14px;
+  color: var(--text-light);
+}
+.form-box select,
+.form-box input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+}
+.age-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.form-box button {
+  background: var(--meetic-pink);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background .2s;
+}
+.form-box button:hover { background: #d4004a; }
+
+/* =========================
+   4. SECTIONS (How-to, Events, Stories, Cities, Regions, FAQ)
+   ========================= */
+
+/* ---- How-to Section ---- */
+.how-to-section { /* à compléter si tu veux */ }
+
+/* ---- Events Section ---- */
+.events-section {
+  background-color: #f7f7f7;
+  padding: 6rem 0;
+}
+.btn-event {
+  background: #fff;
+  color: #3c0a4c;
+  border: 1px solid #dee2e6;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.btn-event:hover {
+  background-color: #e9ecef;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ---- Stories & App Section ---- */
+.app-download-section {
+  background: var(--meetic-pink);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.app-download-section .row {
+  display: flex;
+  height: 400px;
+}
+.app-download-section .col-left {
+  flex: 1;
+  background: url('/assets/img/souris.png') center/cover no-repeat;
+}
+.app-download-section .col-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 3rem 2rem;
+  color: #fff;
+}
+.app-download-section .title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.app-download-section .description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* ---- City Cards ---- */
+.city-cards-section { /* à compléter */ }
+
+/* ---- Regions Section ---- */
+.regions-section {
+  background: url('/assets/img/couple.jpg') center/cover no-repeat;
+  padding: 6rem 0;
+  position: relative;
+}
+.regions-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(30, 69, 127, 0.9);
+}
+.regions-section h2,
+.regions-section p {
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.btn-region {
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-region:hover { background: rgba(255,255,255,0.1); }
+
+/* ---- FAQ Section ---- */
+.faq-section {
+  background: #f8f9fa;
+  padding: 4rem 0;
+}
+.faq-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+  padding: 1.5rem 0;
+  transition: all 0.3s ease;
+}
+.faq-item:hover {
+  background: rgba(233, 30, 99, 0.02);
+  padding-left: 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  border-radius: 8px;
+}
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.question-text { font-weight: 500; }
+.question-arrow { transition: all 0.3s ease; }
+.faq-item:hover .question-arrow {
+  color: var(--meetic-pink);
+  transform: translateX(5px);
+}
+
+/* =========================
+   5. FOOTER
+   ========================= */
+footer {
+  background: #fff;
+  margin-top: 40px;
+  color: #333;
+}
+
+/* Bandeau haut */
+.footer-top {
+  background: #14264c;
+  padding: 25px 15px;
+}
+.footer-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 20px;
+}
+.footer-banner img { width: 90px; }
+.footer-banner h2 {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+.btn-inscrire {
+  background: #32cd32;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background .3s;
+}
+.btn-inscrire:hover { background: #28a428; }
+
+/* Liens */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 40px 20px;
+}
+.footer-links .col {
+  flex: 1;
+  min-width: 200px;
+  margin: 15px;
+}
+.footer-links h3 { margin-bottom: 15px; }
+.footer-links ul { list-style: none; }
+.footer-links a {
+  color: var(--meetic-pink);
+  text-decoration: none;
+}
+.footer-links a:hover { text-decoration: underline; }
+
+/* Social */
+.social { text-align: center; padding: 20px; }
+.social span { display: block; margin-bottom: 10px; font-weight: bold; }
+.social a { margin: 0 10px; color: #000; }
+.social a:hover { color: var(--meetic-pink); }
+
+/* Mentions légales */
+.legal {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #ddd;
+  font-size: 13px;
+}
+.legal-links a {
+  color: #0044cc;
+  margin: 0 5px;
+  text-decoration: none;
+}
+.legal-links a:hover { text-decoration: underline; }
+.legal p.small {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* =========================
+   6. RESPONSIVE
+   ========================= */
+@media (max-width: 992px) {
+  .main-nav ul { gap: 10px; }
+  .main-nav a { font-size: 13px; }
+}
+@media (max-width: 768px) {
+  .site-header .container { flex-direction: column; gap: 10px; }
+  .main-nav ul { flex-wrap: wrap; justify-content: center; }
+  .auth { margin-top: 5px; }
+  .hero { height: auto; min-height: 100vh; }
+  .form-box { width: 100%; }
+  .footer-banner { flex-direction: column; text-align: center; }
+  .footer-links { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  .main-nav ul { flex-direction: column; }
+  .main-nav a { font-size: 12px; }
+  .form-box { padding: 20px; }
+  .form-box button { font-size: 14px; padding: 10px; }
+  .faq-title { font-size: 1.3rem; }
+}
+/* Section Rencontres par Région */
+/* Section Rencontres par Région */
+
+.regions-section {
+  background: url('/assets/img/couple.jpg') center/cover no-repeat;
+  padding: 4rem 2rem;
+  position: relative;
+  text-align: center;
+}
+
+.regions-overlay {
+  background: rgba(20, 38, 76, 0.85); /* voile foncé bleu */
+  padding: 3rem 2rem;
+  border-radius: 10px;
+}
+
+.regions-section h2 {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.regions-section p {
+  color: #e0e0e0;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.regions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-region {
+  background: #fff;
+  color: #14356c;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-region:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+/* Section globale */
+/* Section globale */
+.city-section {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.section-title {
+  color: #e6007e;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 2.5rem;
+}
+
+/* Grille des cartes */
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Carte ville */
+.city-card {
+  position: relative;
+  height: 360px;
+  border-radius: 15px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.city-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Overlay sombre */
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.city-overlay h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.city-overlay p {
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.4;
+}
+
+/* Bouton */
+.btn-city {
+  align-self: flex-start;
+  background: #fff;
+  color: #111;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-city:hover {
+  background: #f1f1f1;
+  transform: translateY(-2px);
+}
+
+/* --- EVENTS --- */
+.true-stories {
+  padding: 60px 0;
+}
+
+.stories-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stories-text {
+  flex: 1;
+  max-width: 45%;
+}
+
+.stories-text h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.stories-text p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.stories-grid {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.story-card {
+  text-align: center;
+  flex: 1 1 calc(25% - 20px);
+}
+
+.story-card img {
+  width: 100%;
+  max-width: 150px;
+  border-radius: 10px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .stories-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stories-text {
+    max-width: 100%;
+  }
+
+  .stories-grid {
+    justify-content: center;
+  }
+
+  .story-card {
+    flex: 1 1 calc(50% - 20px); /* 2 images par ligne */
+  }
+}
+
+@media (max-width: 576px) {
+  .story-card {
+    flex: 1 1 100%; /* 1 image par ligne sur très petit écran */
+  }
+}
+
+
+
+/* Section love */
+:root {
+    --meetic-pink: #ec1a67;
+    --meetic-purple: #3C0A4C;
+    --meetic-white: #fff;
+    --meetic-light-pink: #ffe6f0;
+    --meetic-dark-text: #333;
+}
+
+/* Styles généraux pour la section */
+.why-meetic-section,
+.features-and-security-section {
+    background-color: var(--meetic-white);
+    padding: 6rem 0;
+}
+
+.chat-and-stats-section {
+    background-color: var(--meetic-light-pink);
+    padding: 6rem 0;
+}
+
+.text-meetic-purple {
+    color: var(--meetic-purple);
+}
+
+.text-meetic-pink {
+    color: var(--meetic-pink);
+}
+
+.text-secondary {
+    color: var(--meetic-dark-text);
+}
+
+/* Styles pour le bouton rose */
+.btn-meetic-pink {
+    background-color: var(--meetic-pink);
+    border: none;
+    color: var(--meetic-white);
+    border-radius: 2rem;
+    padding: 0.75rem 2rem;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-meetic-pink:hover {
+    background-color: #d1165a;
+}
+
+/* Styles pour les petites icônes et images */
+.icon-small {
+    width: 70px;
+    height: 70px;
+}
+
+/* Styles pour la section de statistiques */
+.chat-and-stats-section h2 {
+    color: var(--meetic-white);
+    background-color: var(--meetic-purple);
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+    max-width: 100%;
+}
+
+
+
+/* Définition des couleurs personnalisées */
+:root {
+    --meetic-pink: #ec1a67;
+    --meetic-purple: #3C0A4C;
+    --meetic-white: #fff;
+    --meetic-dark-text: #333;
+    --meetic-light-blue: #dfe3eb;
+    --meetic-dark-blue: #3f475a;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Styles pour la section des 3 étapes */
+.how-it-works-section {
+    background-color: var(--meetic-white);
+    padding: 6rem 0;
+}
+
+.text-meetic-pink {
+    color: var(--meetic-pink);
+}
+
+.text-meetic-purple {
+    color: var(--meetic-purple);
+}
+
+.text-secondary {
+    color: var(--meetic-dark-text);
+}
+
+.step-card {
+    background-color: #f8f9fa; /* Un blanc légèrement décalé pour la carte */
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-card .card-icon {
+    width: 69px;
+    height: 69px;
+}
+
+.step-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.step-card .card-body {
+    text-align: left;
+    padding: 1.5rem 0 0 0;
+}
+
+.btn-meetic-pink {
+    background-color: var(--meetic-pink);
+    border: none;
+    color: var(--meetic-white);
+    border-radius: 2rem;
+    padding: 0.75rem 2rem;
+    font-weight: bold;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-meetic-pink:hover {
+    background-color: #d1165a;
+}
+
+.icon-small-btn {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Styles pour la section des rencontres par ville */
+.city-links-section {
+    background-color: var(--meetic-light-blue);
+    padding: 6rem 0;
+}
+
+.city-links-section .text-meetic-purple {
+    color: var(--meetic-dark-blue);
+}
+
+.city-links-section .text-secondary {
+    color: var(--meetic-dark-blue);
+}
+
+.btn-city {
+    background-color: var(--meetic-white);
+    border: 1px solid var(--meetic-dark-blue);
+    color: var(--meetic-dark-blue);
+    border-radius: 2rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-city:hover {
+    background-color: var(--meetic-dark-blue);
+    color: var(--meetic-white);
+}
+
+/* Section appstore */
+/* Section de l'application mobile */
+.app-section {
+    background-color: #fff;
+    padding: 0;
+}
+
+.app-image-container {
+    background-color: #F8BBD0; /* Une couleur de fond rose très claire */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-image-container img {
+    padding: 20px;
+}
+
+.app-text-container {
+    background-color: #EC1A67; /* La couleur rose vive de Meetic */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 4rem 2rem; /* Espacement intérieur */
+}
+
+.app-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.app-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.app-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.app-buttons img {
+    height: 44px; /* Hauteur des boutons d'application */
+}
+
+
+/* Section FAQ */
+/* Styles pour la section des questions/réponses */
+.qa-section {
+    background-color: #fff;
+    padding: 6rem 0;
+}
+
+.faq-content {
+    background-color: #f8f9fa; /* Fond de la carte légèrement grisé */
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.text-meetic-dark-blue {
+    color: #3f475a;
+}
+
+.text-meetic-pink {
+    color: #ec1a67;
+}
+
+.faq-list {
+    margin-top: 1.5rem;
+}
+
+.faq-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #e0e0e0; /* Ligne de séparation */
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-item p {
+    font-size: 1.1rem;
+    color: #535967;
+}
+
+/* Styles pour l'icône de flèche */
+.faq-item .fa-arrow-right {
+    font-size: 1.25rem;
+}
+
+
+
+/* Styles généraux de la section */
+.meetic-features-section {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa; /* Couleur de fond de la section */
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: #ec1a67; /* Rose Meetic */
+}
+
+.section-subtitle {
+    font-size: 1.5rem;
+}
+
+.section-description {
+    font-size: 1.1rem;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.feature-text {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Couleurs spécifiques de la marque */
+.text-meetic-dark-blue {
+    color: #3f475a;
+}
+
+.text-meetic-pink {
+    color: #ec1a67;
+}
+
+.bg-meetic-pink {
+    background-color: #ec1a67;
+}
+
+/* Styles pour les cartes de fonctionnalités (icône + texte) */
+.feature-card {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    margin-right: 1.5rem;
+}
+
+.feature-text-block {
+    flex: 1;
+}
+
+.feature-card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.feature-card-text {
+    font-size: 0.9rem;
+    color: #535967;
+    margin: 0;
+}
+
+/* Styles de la bannière */
+.banner-strip {
+    background-color: #ec1a67;
+    background-image: url("https://iliusstu-a.akamaihd.net/www.meetic.fr/hpv/bg-large-promo-cd5993b48f6.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+}
+
+.banner-strip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(236, 26, 103, 0.85); /* Surcouche rose avec opacité */
+    z-index: -1;
+}
+
+.banner-title {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Styles pour les listes de fonctionnalités */
+.feature-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.feature-list li {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-list li::before {
+    content: "-";
+    margin-right: 0.5rem;
+}
+
+/* Styles pour les petites icônes dans les blocs de texte */
+.feature-icon-small {
+    width: 78px;
+    height: 78px;
+}
+
+.feature-text-small {
+    font-size: 0.9rem;
+    margin: 0;
+}
+/* Couleurs de la marque */
+:root {
+    --meetic-pink: #ec1a67;
+    --meetic-dark-blue: #3f475a;
+    --meetic-light-gray: #ccc;
+    --meetic-light-pink: #ffeef2;
+}
+
+/* Styles de base */
+body {
+    font-family: Arial, sans-serif;
+    color: var(--meetic-dark-blue);
+}
+
+.main-title {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: var(--meetic-pink);
+}
+
+.subtitle, .feature-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--meetic-dark-blue);
+}
+
+.description, .feature-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--meetic-dark-blue);
+}
+
+.pink-link {
+    color: var(--meetic-pink);
+    text-decoration: underline;
+}
+
+/* Section "Events & Vidéo Chat" */
+.feature-block {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.icon-wrapper img {
+    width: 70px;
+    height: 70px;
+}
+
+.feature-card-title {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: var(--meetic-dark-blue);
+}
+
+.feature-card-text {
+    font-size: 0.9rem;
+    color: #535967;
+    margin: 0;
+}
+
+/* Bannière "8 millions de couples" */
+.banner-strip {
+    background-color: var(--meetic-pink);
+    background-image: url("/assets/img/ipho.png");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+}
+
+.banner-strip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(236, 26, 103, 0.85);
+    z-index: -1;
+}
+
+.banner-title {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Styles des contrôles (Incognito & Zen) */
+.control-icon {
+    width: 78px;
+    height: 78px;
+}
+
+/* Section entière */
+.meetic-section-pourquoi {
+  padding: 50px 20px;
+  background-color: #f6f8fa; /* Couleur de fond légère */
+  text-align: center;
+}
+
+/* En-tête de la section */
+.meetic-section-header {
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: bold;
+  color: #ec1a67; /* Rose Meetic */
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-top: 10px;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3f475a;
+}
+
+/* Conteneur principal pour les téléphones et le texte */
+.meetic-content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Conteneur des téléphones */
+.meetic-phones-container {
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.meetic-phones-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Texte sous les téléphones */
+.meetic-detailed-profiles-text {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.profiles-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 10px;
+}
+
+.profiles-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #535967;
+}
+
+
+
+/* Section globale */
+.meetic-event-section {
+  padding: 80px 20px;
+  background-color: #ffffff; /* Fond blanc */
+}
+
+/* Conteneur principal */
+.meetic-event-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Bloc de texte et d'icône */
+.event-text-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.event-icon-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #ec1a67; /* Rose Meetic */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 20px;
+}
+
+.event-icon-circle img {
+  width: 60px;
+  height: 60px;
+  filter: invert(1); /* Inverser les couleurs de l'icône pour qu'elle soit blanche */
+}
+
+.event-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 15px;
+}
+
+.event-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #535967;
+  max-width: 500px;
+}
+
+/* Bloc du téléphone */
+.event-phone-block {
+  width: 100%;
+  max-width: 400px;
+}
+
+.event-phone-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Positionnement pour les grands écrans */
+@media (min-width: 992px) {
+  .meetic-event-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 80px;
+  }
+  
+  .event-text-block {
+    flex-direction: row;
+    text-align: left;
+    gap: 40px;
+    margin-bottom: 0;
+  }
+  
+  .event-text-content {
+    flex-grow: 1;
+  }
+}
+
+/* Section globale */
+/* Styles pour la grille de statistiques */
+.meetic-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+}
+
+.stat-text {
+    font-size: 0.9rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+.legal-notice {
+    font-size: 0.7rem;
+    color: #888;
+    text-align: center;
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Styles pour le titre principal */
+.main-header {
+    text-align: center;
+    padding: 50px 20px 20px;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    color: #ec1a67;
+    font-weight: bold;
+}
+
+/* Styles pour la grille des chiffres clés */
+.key-figures-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 40px;
+    padding: 20px;
+    text-align: center;
+}
+
+.figure-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.figure-icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.figure-item p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #3f475a;
+    max-width: 250px;
+    line-height: 1.4;
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+    .meetic-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Version ordinateur de bureau */
+@media (min-width: 769px) {
+    .meetic-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .key-figures-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Section test iphone globale */
+/* Section globale */
+.meetic-more-than-meetic-section {
+  padding: 80px 20px;
+  background-color: #ffffff; /* Fond blanc */
+  overflow: hidden; /* Important pour que l'image puisse dépasser visuellement */
+  position: relative; /* Pour positionner l'image du téléphone par rapport à cette section */
+  min-height: 450px; /* Hauteur minimale pour que le contenu et l'image puissent respirer */
+}
+
+/* Conteneur principal (pour aligner le texte globalement) */
+.meetic-more-than-meetic-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Par défaut en colonne pour mobile */
+  align-items: center;
+  gap: 40px; /* Espace entre les blocs sur mobile */
+  position: relative; /* Permet un z-index si nécessaire */
+  z-index: 2; /* S'assurer que le texte est au-dessus de l'image si elle chevauche */
+}
+
+/* Bloc de texte */
+.meetic-more-than-meetic-text-block {
+  text-align: left; /* Alignement à gauche */
+  max-width: 600px; /* Limiter la largeur du texte */
+  margin-right: auto; /* Pour pousser le texte à gauche si nécessaire sur grand écran */
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 20px;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #535967;
+  margin-bottom: 20px;
+}
+
+.section-link {
+  font-size: 1.1rem;
+  color: #535967;
+}
+
+.section-link a {
+  color: #ec1a67; /* Rose Meetic pour le lien */
+  text-decoration: underline;
+}
+
+/* Bloc de l'image du téléphone - Positionnement absolu pour le contrôle précis */
+.meetic-more-than-meetic-image-block {
+  position: absolute; /* Positionnement par rapport à .meetic-more-than-meetic-section */
+  right: -50px; /* Ajuster pour qu'il sorte légèrement du cadre à droite */
+  top: 50%; /* Positionnement vertical au milieu de la section */
+  transform: translateY(-50%) rotate(15deg); /* Centrer verticalement et ajouter une rotation */
+  width: 500px; /* Ajuster la taille du téléphone */
+  max-width: none; /* Supprimer la contrainte max-width pour un contrôle total */
+  z-index: 1; /* S'assurer qu'il est en dessous du texte principal */
+}
+
+.meetic-phone-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Styles pour les écrans plus larges (ordinateur) */
+@media (min-width: 992px) {
+  .meetic-more-than-meetic-container {
+    flex-direction: row; /* En ligne pour ordinateur */
+    justify-content: flex-start; /* Aligner le contenu du texte à gauche */
+    align-items: center; /* Aligner verticalement le bloc de texte au centre de l'image */
+    gap: 0; /* Plus besoin de gap entre les blocs car l'image est en position absolue */
+  }
+  
+  .meetic-more-than-meetic-text-block {
+    flex-basis: 50%; /* Le texte prend environ la moitié de l'espace */
+    padding-right: 20px; /* Pour donner un peu d'espace avant que l'image ne commence */
+    max-width: 500px; /* Pour empêcher le texte de devenir trop large */
+    margin: 0; /* Réinitialiser les marges automatiques */
+  }
+
+  .meetic-more-than-meetic-image-block {
+    right: 50px; /* Ajuster sa position plus à gauche pour ne pas trop déborder */
+    top: 50%; /* Conserver le centrage vertical */
+    width: 600px; /* Légèrement plus grand sur grand écran */
+    transform: translateY(-50%) rotate(15deg); /* Conserver la rotation */
+  }
+}
+
+/* Ajustement pour les très grands écrans */
+@media (min-width: 1400px) {
+  .meetic-more-than-meetic-image-block {
+    right: 100px; /* Décaler encore un peu plus à droite */
+    width: 700px; /* Plus grand encore */
+  }
+}
+
+/* Section  discuter globale */
+/* Section globale */
+.free-chat-section {
+  padding: 80px 20px;
+  background-color: #ffffff; /* Fond blanc */
+}
+
+/* Conteneur principal */
+.free-chat-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Par défaut en colonne pour mobile */
+  align-items: center;
+  gap: 40px;
+}
+
+/* Bloc de texte */
+.free-chat-text-block {
+  text-align: center; /* Centré pour mobile */
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 20px;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #535967;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Bloc de l'image du téléphone */
+.free-chat-image-block {
+  width: 100%;
+  max-width: 280px; /* Taille du téléphone sur mobile */
+}
+
+.free-chat-phone-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Styles pour les écrans plus larges (ordinateur) */
+@media (min-width: 992px) {
+  .free-chat-container {
+    flex-direction: row; /* En ligne pour ordinateur */
+    justify-content: space-between;
+    align-items: center; /* Alignés verticalement au centre */
+  }
+  
+  .free-chat-text-block {
+    text-align: left; /* Aligner le texte à gauche */
+    flex: 1; /* Prend l'espace disponible */
+  }
+
+  .section-description {
+    margin: 0; /* Réinitialiser la marge pour l'alignement à gauche */
+  }
+  
+  .free-chat-image-block {
+    flex-shrink: 0;
+    width: 320px; /* Taille ajustée pour l'ordinateur */
+  }
+}
+
+/* Section  tete en video globale */
+/* Section globale */
+.video-chat-section {
+  padding: 80px 20px;
+  background-color: #f7f8f9; /* Fond gris clair */
+}
+
+/* Conteneur principal */
+.video-chat-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Par défaut en colonne pour mobile */
+  align-items: center;
+  gap: 40px;
+  text-align: center; /* Centrer le contenu pour mobile */
+}
+
+/* Bloc de l'icône vidéo */
+.video-chat-icon-block {
+  width: 70px;
+  height: 70px;
+}
+
+.video-chat-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Bloc de l'image du téléphone */
+.video-chat-image-block {
+  width: 174px; /* Largeur de l'image */
+  height: auto;
+}
+
+.video-chat-phone-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Bloc de texte */
+.video-chat-text-block {
+  max-width: 500px;
+}
+
+.section-subtitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 10px;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #535967;
+}
+
+/* Styles pour les écrans plus larges (ordinateur) */
+@media (min-width: 992px) {
+  .video-chat-container {
+    flex-direction: row; /* En ligne pour ordinateur */
+    justify-content: center; /* Centrer le contenu horizontalement */
+    align-items: center;
+    gap: 40px;
+    text-align: left; /* Aligner le texte à gauche */
+  }
+  
+  .video-chat-icon-block {
+    order: 1; /* Positionner l'icône en premier */
+  }
+
+  .video-chat-image-block {
+    order: 2; /* Positionner l'image en deuxième */
+    margin-left: -50px; /* Déplacer l'image vers la gauche pour qu'elle chevauche l'icône */
+  }
+
+  .video-chat-text-block {
+    order: 3; /* Positionner le texte en dernier */
+    flex: 1; /* Prend l'espace restant */
+  }
+}
+
+
+/* Section globale */
+.events-section {
+  padding: 80px 20px;
+  background-color: #f7f8f9; /* Fond gris clair */
+}
+
+/* Conteneur principal */
+.events-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column; /* Par défaut en colonne pour mobile */
+  align-items: center;
+  gap: 40px;
+  text-align: center; /* Centrer le contenu pour mobile */
+}
+
+/* Bloc de texte */
+.events-text-block {
+  max-width: 500px;
+}
+
+.section-subtitle {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #3f475a;
+  margin-bottom: 10px;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #535967;
+}
+
+/* Bloc de l'icône événement */
+.events-icon-block {
+  width: 70px;
+  height: 70px;
+}
+
+.events-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Bloc de l'image du téléphone */
+.events-image-block {
+  width: 174px; /* Largeur de l'image */
+  height: auto;
+}
+
+.events-phone-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Styles pour les écrans plus larges (ordinateur) */
+@media (min-width: 992px) {
+  .events-container {
+    flex-direction: row; /* En ligne pour ordinateur */
+    justify-content: center; /* Centrer le contenu horizontalement */
+    align-items: center;
+    gap: 40px;
+    text-align: right; /* Aligner le texte à droite */
+  }
+  
+  .events-text-block {
+    order: 1; /* Positionner le texte en premier */
+    margin-right: -50px; /* Déplacer le texte pour qu'il chevauche légèrement l'icône */
+  }
+  
+  .events-icon-block {
+    order: 2; /* Positionner l'icône en deuxième */
+  }
+
+  .events-image-block {
+    order: 3; /* Positionner l'image en dernier */
+  }
+}
+
+.cyberharcelement-section {
+  font-family: Arial, sans-serif; /* Remplacer par la police de caractères utilisée */
+  padding: 50px 20px;
+  background-color: #fff;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .content-wrapper {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.text-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.text-content h2 {
+  font-size: 2.5em;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.text-content p {
+  font-size: 1em;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.text-content ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.text-content ul li {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+  color: #555;
+}
+
+.text-content ul li strong {
+  color: #000;
+}
+
+.btn-learn-more {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ff3366; /* Couleur rose */
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.btn-learn-more:hover {
+  background-color: #e6004c;
+}
+
+.btn-learn-more img {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+}
+
+.image-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.image-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px; /* Pour les bords arrondis de l'image */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Conteneur principal */
+._2t3YbveUq2OAGn8gWWobpX {
+    background-color: #f7f9fc;
+    padding: 60px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    font-family: Arial, sans-serif;
+}
+
+/* Bloc de texte (gauche) */
+.hiRVrx7uzcFsj1o2jktuZ {
+    flex: 1;
+    max-width: 480px;
+}
+
+._17eC3uOhmUhXChJoNpDKSc {
+    color: #09133b;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hiRVrx7uzcFsj1o2jktuZ p {
+    color: #4b4b4b;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Conteneur des cartes (droite) */
+.dHolMkqV-7Fi_eOG6cPSg {
+    flex: 1;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Style de chaque carte */
+._3yqsCjq9I446J5pzrRU5NJ {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+._3b0778-9H46iBjozMN0tcR {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background-color: #7417e3;
+    padding: 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+._3b0778-9H46iBjozMN0tcR img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Texte à l'intérieur des cartes */
+.JpFcu_oAC9o_N9H_LOACY {
+    display: flex;
+    flex-direction: column;
+}
+
+.Y9Tizg-B4NoALTqaLYbg1 {
+    color: #09133b;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.JpFcu_oAC9o_N9H_LOACY p:last-child {
+    color: #4b4b4b;
+    line-height: 1.4;
+    font-size: 0.9rem;
+}
+
+/* Media query pour le responsive */
+@media (max-width: 768px) {
+    ._2t3YbveUq2OAGn8gWWobpX {
+        flex-direction: column;
+        padding: 40px 15px;
+        text-align: center;
+    }
+    .hiRVrx7uzcFsj1o2jktuZ, .dHolMkqV-7Fi_eOG6cPSg {
+        max-width: 100%;
+    }
+    .hiRVrx7uzcFsj1o2jktuZ h3 {
+        font-size: 1.8rem;
+    }
+    ._3yqsCjq9I446J5pzrRU5NJ {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .JpFcu_oAC9o_N9H_LOACY {
+        text-align: center;
+    }
+}
+
+/* Section footer globale */
+
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* --- Navbar --- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 30px;
+      background-color: white;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Logo */
+    .navbar .logo img {
+      height: 28px;
+    }
+
+    /* Liens */
+    .navbar .nav-links {
+      display: flex;
+      gap: 20px; /* espace réduit */
+      margin-left: 25px; /* rapproche les liens du logo */
+      flex-grow: 1;
+    }
+
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 14px;
+      font-weight: bold; /* texte en gras */
+      transition: color 0.3s ease;
+    }
+
+    .navbar .nav-links a:hover {
+      color: #e5006d;
+    }
+
+    /* Bouton */
+    .navbar .actions .btn-login {
+      border: 1px solid #e5006d;
+      color: #e5006d;
+      padding: 6px 18px;
+      border-radius: 20px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .navbar .actions .btn-login:hover {
+      background: #e5006d;
+      color: white;
+    }
